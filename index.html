@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATSuite - College Applications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #f8f9fa;
+            --text: #202124;
+            --text-light: #5f6368;
+            --border: #dadce0;
+            --success: #34a853;
+            --warning: #f9ab00;
+            --danger: #ea4335;
+            --card-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--text);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .profile-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 280px;
+            padding: 20px;
+            z-index: 101;
+            display: none;
+        }
+        
+        .profile-dropdown.active {
+            display: block;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        .profile-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .profile-details {
+            list-style-type: none;
+        }
+        
+        .profile-details li {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .detail-label {
+            color: var(--text-light);
+        }
+        
+        .detail-value {
+            font-weight: 500;
+        }
+        
+        .dashboard {
+            padding: 40px 0;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-header p {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .payment-timeline {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .payment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .payment-date {
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .payment-amount {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .payment-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-completed {
+            background-color: #e6f4ea;
+            color: var(--success);
+        }
+        
+        .college-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .college-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .college-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .college-banner {
+            height: 120px;
+            background-color: var(--primary);
+            position: relative;
+        }
+        
+        .college-logo {
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-weight: bold;
+            color: var(--primary);
+            overflow: hidden;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            color: white;
+        }
+        
+        .harvard-logo {
+            background: linear-gradient(135deg, #A51C30 0%, #7A1424 100%);
+        }
+        
+        .oxford-logo {
+            background: linear-gradient(135deg, #002147 0%, #001a36 100%);
+        }
+        
+        .ucsf-logo {
+            background: linear-gradient(135deg, #052049 0%, #1a3d7c 100%);
+        }
+        
+        .college-info {
+            padding: 30px 20px 20px;
+        }
+        
+        .college-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .college-location {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .college-location i {
+            color: var(--primary);
+        }
+        
+        .college-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-inprogress {
+            background-color: #e8f0fe;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .transfer-option {
+            background-color: #fff8e6;
+            border: 1px dashed var(--warning);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .transfer-title {
+            font-weight: 600;
+            color: var(--warning);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .transfer-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+        
+        .progress-container {
+            margin: 15px 0;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e8eaed;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #4285f4);
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .progress-details {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+        
+        .college-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .btn-outline:hover {
+            background-color: #f5f5f5;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #2e9447;
+            transform: translateY(-2px);
+        }
+        
+        .scholarship-details {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .success-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .success-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+        
+        .success-message {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        
+        .success-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .scholarship-modal {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .modal-subtitle {
+            color: var(--text-light);
+        }
+        
+        .scholarship-info {
+            margin-bottom: 25px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .info-label {
+            color: var(--text-light);
+        }
+        
+        .info-value {
+            font-weight: 500;
+        }
+        
+        .scholarship-highlight {
+            background-color: #e8f0fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .requirements-list {
+            list-style-type: none;
+        }
+        
+        .requirements-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .requirements-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .college-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .college-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .college-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .success-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .success-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">SAT<span>Suite</span></div>
+                <div class="nav-links">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#">Colleges</a>
+                    <a href="#">Applications</a>
+                    <a href="#">Scholarships</a>
+                    <a href="#">Resources</a>
+                </div>
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar">AM</div>
+                    <span>Ashish Mohanty</span>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-header">
+                            <div class="profile-avatar">AM</div>
+                            <div class="profile-info">
+                                <h3>Ashish Mohanty</h3>
+                                <p>Student</p>
+                            </div>
+                        </div>
+                        <ul class="profile-details">
+                            <li>
+                                <span class="detail-label">Date of Birth:</span>
+                                <span class="detail-value">11/04/2006</span>
+                            </li>
+                            <li>
+                                <span class="detail-label">SAT Exam Date:</span>
+                                <span class="detail-value">14th September 2025</span>
+                            </li>
+                            <li>
+                                <span class="detail-label">SAT Score:</span>
+                                <span class="detail-value">1580/1600</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>College Applications</h1>
+                <p>Track your college applications and scholarship status</p>
+            </div>
+            
+            <!-- Applications in Progress Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Current Application</h2>
+                    <span>1 college</span>
+                </div>
+                
+                <div class="college-grid">
+                    <!-- UCSF -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #052049;"></div>
+                        <div class="college-logo ucsf-logo">
+                            <i class="logo-icon fas fa-hospital"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">University of California, San Francisco</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> San Francisco, California</p>
+                            <span class="college-status status-inprogress">Application in Review</span>
+                            
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 40%"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span>Application Progress</span>
+                                    <span>40%</span>
+                                </div>
+                                <div class="progress-details">
+                                    <i class="fas fa-clock" style="color: var(--warning); margin-right: 5px;"></i>
+                                    Results expected by November 30th
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Timeline -->
+                            <div class="payment-timeline">
+                                <h4 style="margin-bottom: 15px; color: var(--text);">Payment History</h4>
+                                <div class="payment-item">
+                                    <div class="payment-date">
+                                        <i class="fas fa-calendar-check" style="color: var(--success);"></i>
+                                        November 16, 2024
+                                    </div>
+                                    <div class="payment-amount" style="color: var(--success);">$55.00</div>
+                                    <span class="payment-status status-completed">Completed</span>
+                                </div>
+                                <div class="payment-item">
+                                    <div class="payment-date">
+                                        <i class="fas fa-calendar-check" style="color: var(--success);"></i>
+                                        November 18, 2024
+                                    </div>
+                                    <div class="payment-amount" style="color: var(--success);">$495.00</div>
+                                    <span class="payment-status status-completed">Completed</span>
+                                </div>
+                                <div class="payment-item" style="padding-top: 15px; border-top: 2px solid var(--border);">
+                                    <div class="payment-date">
+                                        <i class="fas fa-file-invoice-dollar" style="color: var(--primary);"></i>
+                                        <strong>Total Paid</strong>
+                                    </div>
+                                    <div class="payment-amount" style="color: var(--primary); font-size: 18px;"><strong>$550.00</strong></div>
+                                    <span class="payment-status status-completed">Full Payment</span>
+                                </div>
+                            </div>
+                            
+                            <div class="transfer-option">
+                                <div class="transfer-title">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    Transfer Pathway Available
+                                </div>
+                                <div class="transfer-desc">
+                                    After completing your first year, you can transfer to Harvard University or University of Oxford with credit transfer options.
+                                </div>
+                            </div>
+                            
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewDetails('UCSF')">Application Details</button>
+                                <button class="btn btn-primary" onclick="checkStatus('UCSF')">Check Status</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transfer Options Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Future Transfer Options</h2>
+                    <span>Available after 1st year</span>
+                </div>
+                
+                <div class="college-grid">
+                    <!-- Harvard Transfer -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #A51C30;"></div>
+                        <div class="college-logo harvard-logo">
+                            <i class="logo-icon fas fa-university"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">Harvard University</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> Cambridge, Massachusetts</p>
+                            <span class="college-status status-inprogress">Transfer Pathway</span>
+                            
+                            <div class="transfer-option">
+                                <div class="transfer-title">
+                                    <i class="fas fa-road"></i>
+                                    Transfer Requirements
+                                </div>
+                                <div class="transfer-desc">
+                                    • Minimum 3.7 GPA in first year<br>
+                                    • Complete prerequisite courses<br>
+                                    • Strong recommendation letters<br>
+                                    • Personal statement required
+                                </div>
+                            </div>
+                            
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewTransferInfo('Harvard')">Requirements</button>
+                                <button class="btn btn-primary" onclick="showScholarship('Harvard')">Scholarship Info</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Oxford Transfer -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #002147;"></div>
+                        <div class="college-logo oxford-logo">
+                            <i class="logo-icon fas fa-shield-alt"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">University of Oxford</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> Oxford, England</p>
+                            <span class="college-status status-inprogress">Transfer Pathway</span>
+                            
+                            <div class="transfer-option">
+                                <div class="transfer-title">
+                                    <i class="fas fa-road"></i>
+                                    Transfer Requirements
+                                </div>
+                                <div class="transfer-desc">
+                                    • Minimum 3.8 GPA in first year<br>
+                                    • Subject-specific prerequisites<br>
+                                    • Interview required<br>
+                                    • Academic references needed
+                                </div>
+                            </div>
+                            
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewTransferInfo('Oxford')">Requirements</button>
+                                <button class="btn btn-primary" onclick="showScholarship('Oxford')">Scholarship Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Scholarship Details Modal -->
+    <div class="scholarship-details" id="scholarshipModal">
+        <div class="scholarship-modal">
+            <span class="close-modal" onclick="closeScholarship()">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalCollegeName">Harvard University</h2>
+                <p class="modal-subtitle">Scholarship Details</p>
+            </div>
+            
+            <div class="scholarship-info">
+                <div class="info-item">
+                    <span class="info-label">Scholarship Type:</span>
+                    <span class="info-value">Merit-based Scholarship</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Scholarship Coverage:</span>
+                    <span class="info-value">95% of tuition fees</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Annual Tuition Fee:</span>
+                    <span class="info-value" id="tuitionFee">$54,000</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Additional Fees:</span>
+                    <span class="info-value" id="additionalFees">$2,000</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Admission Fee:</span>
+                    <span class="info-value" id="admissionFee">$650</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Your Annual Cost:</span>
+                    <span class="info-value" id="annualCost">$5,350</span>
+                </div>
+            </div>
+            
+            <div class="scholarship-highlight">
+                <h3>Scholarship Availability</h3>
+                <p>Your scholarship is renewable each semester provided you maintain a CGPA of 3.0 or higher.</p>
+            </div>
+            
+            <div>
+                <h3>Requirements to Maintain Scholarship</h3>
+                <ul class="requirements-list">
+                    <li>Maintain a minimum CGPA of 3.0 every semester</li>
+                    <li>Complete at least 12 credit hours per semester</li>
+                    <li>Remain in good academic standing with the university</li>
+                    <li>No disciplinary actions during the academic year</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scholarship data for different universities
+        const scholarshipData = {
+            'Harvard': {
+                tuition: 54000,
+                additional: 2000,
+                admission: 650,
+                color: '#A51C30'
+            },
+            'Oxford': {
+                tuition: 35000,
+                additional: 2000,
+                admission: 650,
+                color: '#002147'
+            }
+        };
+        
+        // Profile dropdown functionality
+        const userProfile = document.getElementById('userProfile');
+        const profileDropdown = document.getElementById('profileDropdown');
+        
+        userProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            profileDropdown.classList.toggle('active');
+        });
+        
+        // Close dropdown when clicking elsewhere
+        document.addEventListener('click', function() {
+            profileDropdown.classList.remove('active');
+        });
+        
+        // Button functions
+        function viewDetails(college) {
+            alert(`Viewing application details for ${college}\n\nApplication Status: In Review (40%)\nPayment Status: Fully Paid\nTotal Amount: $550.00\nExpected Results: November 30th`);
+        }
+        
+        function checkStatus(college) {
+            alert(`Checking application status for ${college}\n\nCurrent Status: In Review\nProgress: 40%\nPayment: Fully Paid ($550.00)\nExpected Decision: November 30th\n\nYour application is currently being reviewed by the admissions committee.`);
+        }
+        
+        function viewTransferInfo(college) {
+            const requirements = college === 'Harvard' ? 
+                "• Minimum 3.7 GPA in first year\n• Complete all prerequisite courses\n• 2 strong academic recommendation letters\n• Personal statement (500-750 words)\n• Interview may be required\n• Portfolio (if applicable)" :
+                "• Minimum 3.8 GPA in first year\n• Subject-specific prerequisites completed\n• 3 academic references required\n• Personal statement and interview\n• Evidence of extracurricular achievements\n• English proficiency test (if applicable)";
+                
+            alert(`Transfer Requirements for ${college}:\n\n${requirements}`);
+        }
+        
+        function showScholarship(collegeName) {
+            const modal = document.getElementById('scholarshipModal');
+            const data = scholarshipData[collegeName];
+            
+            // Calculate costs with 95% scholarship
+            const scholarshipCoverage = 0.95;
+            const annualCost = (data.tuition * (1 - scholarshipCoverage)) + data.additional + data.admission;
+            
+            // Update modal content
+            document.getElementById('modalCollegeName').textContent = collegeName;
+            document.getElementById('tuitionFee').textContent = '$' + data.tuition.toLocaleString();
+            document.getElementById('additionalFees').textContent = '$' + data.additional.toLocaleString();
+            document.getElementById('admissionFee').textContent = '$' + data.admission;
+            document.getElementById('annualCost').textContent = '$' + annualCost.toLocaleString();
+            
+            // Show modal
+            modal.style.display = 'flex';
+        }
+        
+        function closeScholarship() {
+            document.getElementById('scholarshipModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('scholarshipModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
