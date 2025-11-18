@@ -210,6 +210,20 @@
             font-weight: 600;
         }
         
+        .admission-deadline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--danger);
+            font-weight: 500;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: #fef0f0;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
         .payment-timeline {
             background: #f8f9fa;
             border-radius: 8px;
@@ -308,6 +322,18 @@
             background: linear-gradient(135deg, #002147 0%, #001a36 100%);
         }
         
+        .stanford-logo {
+            background: linear-gradient(135deg, #8C1515 0%, #6C1010 100%);
+        }
+        
+        .hopkins-logo {
+            background: linear-gradient(135deg, #002D72 0%, #002055 100%);
+        }
+        
+        .california-logo {
+            background: linear-gradient(135deg, #1295D8 0%, #0E7BB5 100%);
+        }
+        
         .ucsf-logo {
             background: linear-gradient(135deg, #052049 0%, #1a3d7c 100%);
         }
@@ -341,6 +367,16 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: 500;
+        }
+        
+        .status-opted {
+            background-color: #e6f4ea;
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: #fef7e0;
+            color: var(--warning);
         }
         
         .status-inprogress {
@@ -453,6 +489,26 @@
             transform: translateY(-2px);
         }
         
+        .btn-next {
+            background-color: var(--success);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(52, 168, 83, 0.3);
+            margin-top: 25px;
+            margin-left: auto;
+            width: fit-content;
+        }
+        
+        .btn-next:hover {
+            background-color: #2e9447;
+            transform: translateY(-2px);
+        }
+        
         .scholarship-details {
             display: none;
             position: fixed;
@@ -464,6 +520,155 @@
             z-index: 1000;
             align-items: center;
             justify-content: center;
+        }
+        
+        .payment-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .payment-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+        }
+        
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .payment-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .payment-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .payment-subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+        
+        .payment-form {
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        
+        .payment-details {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+        
+        .payment-paid {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            color: var(--success);
+            font-weight: 500;
+        }
+        
+        .payment-paid-date {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        
+        .payment-divider {
+            height: 1px;
+            background-color: var(--border);
+            margin: 12px 0;
+        }
+        
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .payment-processing {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .processing-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .processing-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .processing-subtext {
+            color: var(--text-light);
         }
         
         .success-page {
@@ -612,6 +817,10 @@
             .success-actions .btn {
                 width: 100%;
             }
+            
+            .payment-container {
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -658,7 +867,121 @@
         </div>
     </header>
     
-    <main class="dashboard">
+    <!-- Initial Dashboard (Before Payment) -->
+    <main class="dashboard" id="initialDashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>College Applications</h1>
+                <p>Track your college applications and scholarship status</p>
+            </div>
+            
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Colleges I've Opted For</h2>
+                    <span>5 colleges</span>
+                </div>
+                
+                <div class="admission-deadline">
+                    <i class="fas fa-clock"></i>
+                    <span>Admission End Date: 18th November 2025, 11:00 PM EST</span>
+                </div>
+                
+                <div class="college-grid">
+                    <!-- Harvard -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #A51C30;"></div>
+                        <div class="college-logo harvard-logo">
+                            <i class="logo-icon fas fa-university"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">Harvard University</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> Cambridge, Massachusetts</p>
+                            <span class="college-status status-opted">Application Submitted</span>
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewDetails('Harvard')">View Details</button>
+                                <button class="btn btn-primary" onclick="showScholarship('Harvard')">Scholarship</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Oxford -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #002147;"></div>
+                        <div class="college-logo oxford-logo">
+                            <i class="logo-icon fas fa-shield-alt"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">University of Oxford</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> Oxford, England</p>
+                            <span class="college-status status-opted">Application Submitted</span>
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewDetails('Oxford')">View Details</button>
+                                <button class="btn btn-primary" onclick="showScholarship('Oxford')">Scholarship</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stanford -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #8C1515;"></div>
+                        <div class="college-logo stanford-logo">
+                            <i class="logo-icon fas fa-tree"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">Stanford University</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> Stanford, California</p>
+                            <span class="college-status status-opted">Application Submitted</span>
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewDetails('Stanford')">View Details</button>
+                                <button class="btn btn-primary" onclick="showScholarship('Stanford')">Scholarship</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Johns Hopkins -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #002D72;"></div>
+                        <div class="college-logo hopkins-logo">
+                            <i class="logo-icon fas fa-plus-square"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">Johns Hopkins University</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> Baltimore, Maryland</p>
+                            <span class="college-status status-opted">Application Submitted</span>
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewDetails('Johns Hopkins')">View Details</button>
+                                <button class="btn btn-primary" onclick="showScholarship('Johns Hopkins')">Scholarship</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- University of California -->
+                    <div class="college-card">
+                        <div class="college-banner" style="background-color: #1295D8;"></div>
+                        <div class="college-logo california-logo">
+                            <i class="logo-icon fas fa-sun"></i>
+                        </div>
+                        <div class="college-info">
+                            <h3 class="college-name">University of California</h3>
+                            <p class="college-location"><i class="fas fa-map-marker-alt"></i> California, USA</p>
+                            <span class="college-status status-opted">Application Submitted</span>
+                            <div class="college-actions">
+                                <button class="btn btn-outline" onclick="viewDetails('University of California')">View Details</button>
+                                <button class="btn btn-primary" onclick="showScholarship('University of California')">Scholarship</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-next" onclick="showPaymentPage()">
+                    Complete Payment <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Post-Payment Dashboard (After Payment) -->
+    <main class="dashboard" id="postPaymentDashboard" style="display: none;">
         <div class="container">
             <div class="dashboard-header">
                 <h1>College Applications</h1>
@@ -872,6 +1195,77 @@
             </div>
         </div>
     </div>
+    
+    <!-- Payment Page -->
+    <div class="payment-page" id="paymentPage">
+        <div class="payment-container">
+            <div class="payment-header">
+                <div class="payment-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h2 class="payment-title">Application Fee Payment</h2>
+                <p class="payment-subtitle">Complete your application by paying the remaining balance</p>
+            </div>
+            
+            <div class="payment-details">
+                <div class="payment-item">
+                    <span>Total Application Fee</span>
+                    <span>$550.00</span>
+                </div>
+                <div class="payment-paid">
+                    <div>
+                        <span>Amount Paid</span>
+                        <div class="payment-paid-date">Paid on November 16, 2024</div>
+                    </div>
+                    <span>-$55.00</span>
+                </div>
+                <div class="payment-divider"></div>
+                <div class="payment-total">
+                    <span>Remaining Balance</span>
+                    <span>$495.00</span>
+                </div>
+            </div>
+            
+            <div class="payment-form" id="paymentForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-input" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="processPayment()">
+                    Pay $495.00 <i class="fas fa-lock"></i>
+                </button>
+            </div>
+            
+            <div class="payment-processing" id="paymentProcessing">
+                <div class="processing-spinner"></div>
+                <div class="processing-text">Processing Payment</div>
+                <div class="processing-subtext">Please wait while we process your payment</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Page -->
+    <div class="success-page" id="successPage">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 class="success-title">Payment Successful!</h2>
+        <p class="success-message" id="successMessage">
+            Your payment of $495.00 has been processed successfully. Combined with your previous payment of $55.00, your application fee is now fully paid. Your application is now complete and under review.
+        </p>
+        <div class="success-actions">
+            <button class="btn btn-outline" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <button class="btn btn-primary" onclick="viewApplication()">
+                View Application Status <i class="fas fa-external-link-alt"></i>
+            </button>
+        </div>
+    </div>
 
     <script>
         // Scholarship data for different universities
@@ -887,6 +1281,24 @@
                 additional: 2000,
                 admission: 650,
                 color: '#002147'
+            },
+            'Stanford': {
+                tuition: 56000,
+                additional: 2000,
+                admission: 650,
+                color: '#8C1515'
+            },
+            'Johns Hopkins': {
+                tuition: 58000,
+                additional: 2000,
+                admission: 650,
+                color: '#002D72'
+            },
+            'University of California': {
+                tuition: 43000,
+                additional: 2000,
+                admission: 650,
+                color: '#1295D8'
             }
         };
         
@@ -906,7 +1318,7 @@
         
         // Button functions
         function viewDetails(college) {
-            alert(`Viewing application details for ${college}\n\nApplication Status: In Review (40%)\nPayment Status: Fully Paid\nTotal Amount: $550.00\nExpected Results: November 30th`);
+            alert(`Viewing details for ${college}`);
         }
         
         function checkStatus(college) {
@@ -942,6 +1354,53 @@
         
         function closeScholarship() {
             document.getElementById('scholarshipModal').style.display = 'none';
+        }
+        
+        function showPaymentPage() {
+            document.getElementById('paymentPage').style.display = 'flex';
+            // Reset form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('paymentForm').style.display = 'block';
+            document.getElementById('paymentProcessing').style.display = 'none';
+        }
+        
+        function processPayment() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'Pranatimohanty1' && password === 'NOMYNAMe@1') {
+                // Show processing screen
+                document.getElementById('paymentForm').style.display = 'none';
+                document.getElementById('paymentProcessing').style.display = 'block';
+                
+                // Simulate 4-second processing
+                setTimeout(function() {
+                    document.getElementById('paymentPage').style.display = 'none';
+                    showSuccessPage();
+                }, 4000);
+            } else {
+                alert('Invalid username or password. Please use:\nUsername: Pranatimohanty1\nPassword: NOMYNAMe@1');
+            }
+        }
+        
+        function showSuccessPage() {
+            const successPage = document.getElementById('successPage');
+            successPage.style.display = 'flex';
+        }
+        
+        function goBack() {
+            document.getElementById('successPage').style.display = 'none';
+            // Switch to post-payment dashboard
+            document.getElementById('initialDashboard').style.display = 'none';
+            document.getElementById('postPaymentDashboard').style.display = 'block';
+        }
+        
+        function viewApplication() {
+            document.getElementById('successPage').style.display = 'none';
+            // Switch to post-payment dashboard
+            document.getElementById('initialDashboard').style.display = 'none';
+            document.getElementById('postPaymentDashboard').style.display = 'block';
         }
         
         // Close modal when clicking outside of it
